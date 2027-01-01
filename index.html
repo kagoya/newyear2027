@@ -130,7 +130,7 @@ button:active{transform:scale(.96)}
   margin-top:7px;overflow:hidden}
 .progress i{display:block;height:100%;width:0;border-radius:99px;
   background:linear-gradient(90deg,var(--gold),var(--shu));transition:width .45s ease}
-.hint{bottom:182px;font-size:14px;letter-spacing:.1em;padding:11px 20px;white-space:normal;
+.hint{bottom:182px;width:max-content;font-size:14px;letter-spacing:.1em;padding:11px 20px;white-space:normal;
   text-align:center;max-width:min(640px,94vw);color:#241a05;text-shadow:none;font-weight:800;
   background:linear-gradient(160deg,#f6e3ae,#e8c476);border-color:#fff3d0;
   box-shadow:0 8px 28px rgba(217,169,78,.45)}
@@ -186,7 +186,7 @@ h1{font-size:clamp(28px,4.4vw,52px);margin-top:18px}
 .hud-reset{margin-top:8px;min-height:0;padding:5px 12px;font-size:11.5px;letter-spacing:.14em;
   background:transparent;color:var(--gold2);border:1px solid rgba(232,196,118,.55)}
 .hud-reset:hover{border-color:var(--gold);color:#fff8e7}
-.visitor-count{position:fixed;top:28px;left:38px;z-index:8;max-width:min(300px,calc(100vw - 76px));
+.visitor-count{position:absolute;top:28px;left:38px;z-index:8;max-width:min(300px,calc(100vw - 76px));
   padding:7px 12px;border:1px solid rgba(232,196,118,.45);border-radius:999px;
   background:rgba(8,10,22,.55);backdrop-filter:blur(8px);pointer-events:none;
   font-size:11.5px;line-height:1.5;letter-spacing:.04em;color:rgba(247,240,221,.92)}
@@ -268,20 +268,20 @@ h1{font-size:clamp(28px,4.4vw,52px);margin-top:18px}
 @media (max-width:640px){
   .side{display:none}
   .frame{inset:9px}
-  .copy{left:22px;right:22px;top:10%;transform:none;max-width:none}
-  .year .num{font-size:60px}
-  .year{gap:10px}
-  .year .eto{font-size:27px}
-  .year .eto small{letter-spacing:.18em}
-  .hud{top:12px;right:12px;width:174px;padding:9px 12px 10px;border-radius:15px}
+  .copy{left:22px;right:22px;top:max(5%,64px);transform:none;max-width:none}
+  .year .num{font-size:clamp(38px,11vw,50px)}
+  .year{gap:7px}
+  .year .eto{font-size:clamp(20px,6vw,26px)}
+  .year .eto small{font-size:11px;letter-spacing:.1em}
+  .hud{top:12px;right:12px;width:156px;padding:9px 12px 10px;border-radius:15px}
   .hud-title{font-size:13.5px;letter-spacing:.14em;white-space:nowrap}
   .hud-rank{font-size:10.5px;padding:2px 8px}
-  .hud-score b{font-size:25px}
+  .hud-score b{font-size:24px}
   .hud-score span{font-size:10.5px;white-space:nowrap}
   .hud-combo{display:none}
   .hud-how{display:none}
   .hud-reset{margin-top:4px;padding:4px 10px;font-size:10.5px}
-  .visitor-count{top:12px;left:12px;max-width:calc(100vw - 210px);padding:5px 9px;
+  .visitor-count{top:12px;left:12px;max-width:calc(100vw - 186px);padding:5px 9px;
     font-size:10px;line-height:1.4;letter-spacing:0}
   .fuku-orb{width:58px;height:58px;margin:-29px;font-size:26px}
   h1{font-size:27px;margin-top:16px;line-height:1.5}
@@ -290,7 +290,6 @@ h1{font-size:clamp(28px,4.4vw,52px);margin-top:18px}
   .sender .seal{width:40px;height:40px;font-size:17px}
   .sender .name{font-size:22px}
   .caption{display:none}
-  .copy{top:5%}
   .about{font-size:12.5px;line-height:1.9;margin-top:16px}
   .tap-guide{display:none}
   .hint{bottom:232px;font-size:12.5px;letter-spacing:.05em;padding:9px 15px;max-width:94vw}
@@ -307,9 +306,36 @@ h1{font-size:clamp(28px,4.4vw,52px);margin-top:18px}
   .action .icon{width:36px;height:36px}
   .action .icon svg{width:20px;height:20px}
   .action .a-main b{font-size:14px;line-height:1.4;letter-spacing:.04em;white-space:nowrap}
-  .action .a-main small{font-size:10.5px;line-height:1.45}
+  .action .a-main small{font-size:10px;letter-spacing:0;line-height:1.45}
   .action .check{position:absolute;top:6px;right:6px;width:22px;height:22px;font-size:12px}
   .progress{width:100%}
+}
+@media (max-width:375px){
+  .hud{width:150px}
+  .visitor-count{max-width:calc(100vw - 180px)}
+  .hud-title{letter-spacing:.08em}
+  .hud-rank{padding:2px 7px}
+  .hud-score b{font-size:21px}
+  .hud-score span{font-size:9.5px}
+}
+@media (max-width:340px){
+  .copy{top:66px}
+  .year .num{font-size:10.8vw}
+  .visitor-count{max-width:calc(100vw - 168px)}
+  .year .eto small{font-size:10px;letter-spacing:.1em}
+  .hud{width:138px;padding:9px 10px 10px}
+  .hud-title{font-size:12.5px}
+  .hud-score b{font-size:20px}
+  .hud-score span{font-size:9px}
+  .hud-reset{font-size:10px}
+}
+@media (max-width:640px) and (max-height:740px){
+  .copy{top:64px}
+  h1{font-size:24px;line-height:1.45;margin-top:16px}
+  .lede{margin-top:10px}
+  .sender{margin-top:12px}
+  .about{font-size:12px;line-height:1.75;margin-top:10px}
+  .hint{bottom:214px}
 }
 @media (prefers-reduced-motion:reduce){
   .photos img.on{animation:none}
@@ -372,6 +398,8 @@ h1{font-size:clamp(28px,4.4vw,52px);margin-top:18px}
     <span class="dot"></span><span class="lbl">ここをタップ＝花火</span>
   </div>
 
+  <div class="visitor-count" id="visitorCount" hidden aria-live="polite"></div>
+
   <div class="hud" aria-label="福あつめゲーム。金の福玉をタップすると27点、目標は2027点です">
     <div class="hud-top"><span class="hud-title">福あつめ</span><span class="hud-rank" id="rank">見習い</span></div>
     <div class="hud-score"><b id="score">0</b><span id="goalLbl">/ 目標2027点</span></div>
@@ -379,7 +407,6 @@ h1{font-size:clamp(28px,4.4vw,52px);margin-top:18px}
     <div class="hud-combo" id="comboLbl"></div>
     <div class="hud-how">福玉27点（虹色77点）・鐘+9点<br>おみくじでも得点</div>
     <button class="hud-reset" id="resetBtn">最初からあそぶ</button>
-    <div class="visitor-count" id="visitorCount" hidden aria-live="polite"></div>
   </div>
 
   <div class="caption">
