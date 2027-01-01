@@ -186,6 +186,10 @@ h1{font-size:clamp(28px,4.4vw,52px);margin-top:18px}
 .hud-reset{margin-top:8px;min-height:0;padding:5px 12px;font-size:11.5px;letter-spacing:.14em;
   background:transparent;color:var(--gold2);border:1px solid rgba(232,196,118,.55)}
 .hud-reset:hover{border-color:var(--gold);color:#fff8e7}
+.visitor-count{position:fixed;top:28px;left:38px;z-index:8;max-width:min(300px,calc(100vw - 76px));
+  padding:7px 12px;border:1px solid rgba(232,196,118,.45);border-radius:999px;
+  background:rgba(8,10,22,.55);backdrop-filter:blur(8px);pointer-events:none;
+  font-size:11.5px;line-height:1.5;letter-spacing:.04em;color:rgba(247,240,221,.92)}
 .fuku-orb{position:absolute;z-index:7;width:64px;height:64px;margin:-32px;padding:0;min-height:0;
   border-radius:50%;border:2px solid var(--gold2);cursor:pointer;display:grid;place-items:center;
   background:radial-gradient(circle at 35% 30%,#fff6da,#f0d18a 48%,#d9a94e 82%);
@@ -277,6 +281,8 @@ h1{font-size:clamp(28px,4.4vw,52px);margin-top:18px}
   .hud-combo{display:none}
   .hud-how{display:none}
   .hud-reset{margin-top:4px;padding:4px 10px;font-size:10.5px}
+  .visitor-count{top:12px;left:12px;max-width:calc(100vw - 210px);padding:5px 9px;
+    font-size:10px;line-height:1.4;letter-spacing:0}
   .fuku-orb{width:58px;height:58px;margin:-29px;font-size:26px}
   h1{font-size:27px;margin-top:16px;line-height:1.5}
   .lede{font-size:13.5px;line-height:1.9;margin-top:14px}
@@ -373,6 +379,7 @@ h1{font-size:clamp(28px,4.4vw,52px);margin-top:18px}
     <div class="hud-combo" id="comboLbl"></div>
     <div class="hud-how">福玉27点（虹色77点）・鐘+9点<br>おみくじでも得点</div>
     <button class="hud-reset" id="resetBtn">最初からあそぶ</button>
+    <div class="visitor-count" id="visitorCount" hidden aria-live="polite"></div>
   </div>
 
   <div class="caption">
@@ -876,6 +883,49 @@ function closeKuji(){ veil.classList.remove("open"); if(celebratePending){ celeb
 document.getElementById("kClose").addEventListener("click", closeKuji);
 veil.addEventListener("pointerdown", function(e){ if(e.target===veil) closeKuji(); });
 document.addEventListener("keydown", function(e){ if(e.key==="Escape"){ closeKuji(); closeFuji(); } });
+
+(function initVisitorCount(){
+  var el=document.getElementById("visitorCount");
+  if(!el || !window.fetch) return;
+  var storageKey="newyear2027-counted-v1";
+  var counted=false, storageReadable=true;
+  try{
+    counted=window.localStorage.getItem(storageKey)!==null;
+  }catch(e){
+    storageReadable=false;
+  }
+  var shouldHit=storageReadable && !counted &&
+    window.location.hostname==="kagoya.github.io" && !navigator.webdriver;
+  var endpoint=shouldHit
+    ? "https://abacus.jasoncameron.dev/hit/kagoya-newyear2027/unique-visitors"
+    : "https://abacus.jasoncameron.dev/get/kagoya-newyear2027/unique-visitors";
+  var controller=null, timeout=null;
+  var options={method:"GET",cache:"no-store",credentials:"omit",referrerPolicy:"no-referrer",
+    headers:{"Accept":"application/json"}};
+  try{
+    if(window.AbortController){
+      controller=new AbortController();
+      options.signal=controller.signal;
+      timeout=setTimeout(function(){ controller.abort(); }, 5000);
+    }
+  }catch(e){}
+  fetch(endpoint,options).then(function(response){
+    if(!response.ok) throw new Error("counter unavailable");
+    return response.json();
+  }).then(function(data){
+    var value=data && Number(data.value);
+    if(!Number.isFinite(value) || value<0) throw new Error("invalid counter value");
+    if(shouldHit){
+      try{ window.localStorage.setItem(storageKey,"1"); }catch(e){}
+    }
+    el.textContent="これまでに "+Math.floor(value).toLocaleString("ja-JP")+"人が訪れました";
+    el.hidden=false;
+  }).catch(function(){
+    el.hidden=true;
+  }).then(function(){
+    if(timeout) clearTimeout(timeout);
+  });
+})();
 })();
 </script>
 </body>
